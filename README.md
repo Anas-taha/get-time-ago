@@ -1,47 +1,106 @@
 # get_time_ago
 
-A Flutter package to convert and format `DateTime` object into `get_time_ago` format to get  
-String like `10 seconds ago`, `a minute ago`, `7 hours ago`, etc.
+A Dart package that converts and formats `DateTime` objects into human-readable 'time ago' strings, such as '20 seconds ago', 'a minute ago', or '7 hours ago'. This package provides an easy way to display relative time differences in your Flutter or Dart applications. It supports various time units (seconds, minutes, hours, days, etc.) and automatically adjusts the format based on how recent the event occurred. Ideal for displaying timestamps in news feeds, social media posts, or chat messages.
 
-[![pub package](https://img.shields.io/pub/v/get_time_ago.svg?label=Version)][pub]
-[![Stars](https://img.shields.io/github/stars/nixrajput/get-time-ago?label=Stars)][repo]
-[![Forks](https://img.shields.io/github/forks/nixrajput/get-time-ago?label=Forks)][repo]
-[![Watchers](https://img.shields.io/github/watchers/nixrajput/get-time-ago?label=Watchers)][repo]
-[![Contributors](https://img.shields.io/github/contributors/nixrajput/get-time-ago?label=Contributors)][repo]
-[![CI](https://github.com/nixrajput/get-time-ago/workflows/CI/badge.svg)][pub]
+[![pub package](https://img.shields.io/pub/v/get_time_ago.svg?label=Version&style=flat)][pub]
+[![Stars](https://img.shields.io/github/stars/nixrajput/get_time_ago?label=Stars&style=flat)][repo]
+[![Forks](https://img.shields.io/github/forks/nixrajput/get_time_ago?label=Forks&style=flat)][repo]
+[![Watchers](https://img.shields.io/github/watchers/nixrajput/get_time_ago?label=Watchers&style=flat)][repo]
+[![Contributors](https://img.shields.io/github/contributors/nixrajput/get_time_ago?label=Contributors&style=flat)][repo]
 
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/nixrajput/get-time-ago?label=Latest)][releases]
-[![GitHub last commit](https://img.shields.io/github/last-commit/nixrajput/get-time-ago?label=Last+Commit)][repo]
-[![GitHub issues](https://img.shields.io/github/issues/nixrajput/get-time-ago?label=Issues)][issues]
-[![GitHub pull requests](https://img.shields.io/github/issues-pr/nixrajput/get-time-ago?label=Pull+Requests)][pulls]
-[![GitHub Licence](https://img.shields.io/github/license/nixrajput/get-time-ago?label=Licence)][license]
+[![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/nixrajput/get_time_ago?label=Code+Size&style=flat)][repo]
+[![GitHub repo size](https://img.shields.io/github/repo-size/nixrajput/get_time_ago?label=Repo+Size&style=flat)][repo]
+[![GitHub language count](https://img.shields.io/github/languages/count/nixrajput/get_time_ago?label=Languages&style=flat)][repo]
+[![GitHub top language](https://img.shields.io/github/languages/top/nixrajput/get_time_ago?label=Top+Language&style=flat)][repo]
+[![GitHub Sponsors](https://img.shields.io/github/sponsors/nixrajput?label=Sponsors&style=flat)][repo]
+
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/nixrajput/get_time_ago?label=Latest+Release&style=flat)][releases]
+[![GitHub release (latest by date)](https://img.shields.io/github/v/release/nixrajput/get_time_ago?label=Latest+Release&style=flat)][releases]
+[![GitHub last commit](https://img.shields.io/github/last-commit/nixrajput/get_time_ago?label=Last+Commit&style=flat)][repo]
+[![GitHub issues](https://img.shields.io/github/issues/nixrajput/get_time_ago?label=Issues&style=flat)][issues]
+[![GitHub pull requests](https://img.shields.io/github/issues-pr/nixrajput/get_time_ago?label=Pull+Requests&style=flat)][pulls]
+[![GitHub License](https://img.shields.io/github/license/nixrajput/get_time_ago?label=Licence&style=flat)][license]
 
 ## Table of Contents
 
 - [get\_time\_ago](#get_time_ago)
-    - [Table of Contents](#table-of-contents)
-    - [Demo](#demo)
-    - [Installation](#installation)
-    - [Usage](#usage)
-        - [Formatting String as `get_time_ago`](#formatting-string-as-get_time_ago)
-        - [Setting default locale](#setting-default-locale)
-        - [Setting Custom Locale \& Messages](#setting-custom-locale--messages)
-    - [Contributors](#contributors)
-    - [Contributing](#contributing)
-    - [License](#license)
-    - [Sponsor Me](#sponsor-me)
-    - [Connect With Me](#connect-with-me)
-    - [Activities](#activities)
+  - [Table of Contents](#table-of-contents)
+  - [Breaking Changes for the Version ^2.0.0](#breaking-changes-for-the-version-200)
+    - [1. Added `justNow` Method in `Messages` Interface](#1-added-justnow-method-in-messages-interface)
+    - [Impact on Custom Implementations:](#impact-on-custom-implementations)
+    - [Example of Custom Locale Update:](#example-of-custom-locale-update)
+  - [Demo](#demo)
+  - [Installation](#installation)
+  - [Usage](#usage)
+    - [Formatting String as `get_time_ago`](#formatting-string-as-get_time_ago)
+    - [Setting default locale](#setting-default-locale)
+    - [Setting Custom Locale \& Messages](#setting-custom-locale--messages)
+  - [Supported Languages](#supported-languages)
+  - [Contributing](#contributing)
+  - [License](#license)
+  - [Contributors](#contributors)
+  - [Support My Work](#support-my-work)
+  - [Connect With Me](#connect-with-me)
+  - [Activities](#activities)
+
+## Breaking Changes for the Version ^2.0.0
+
+### 1. Added `justNow` Method in `Messages` Interface
+
+In version 2.0.0, a new method `justNow(int seconds)` has been added to the `Messages` interface. This method is responsible for providing a custom message when the elapsed time is less than 15 seconds.
+
+### Impact on Custom Implementations:
+
+If you have implemented any custom locales by extending the `Messages` interface, you will need to update your implementation to include the new `justNow` method. Failing to implement this method will result in compilation errors.
+
+### Example of Custom Locale Update:
+
+Before:
+
+```dart
+class MyCustomMessages implements Messages {
+  @override
+  String prefixAgo() => '';
+
+  @override
+  String suffixAgo() => 'ago';
+
+  // Implement the other methods here...
+}
+```
+
+After (Version 2.0.0):
+
+```dart
+class MyCustomMessages implements Messages {
+  @override
+  String prefixAgo() => '';
+
+  @override
+  String suffixAgo() => 'ago';
+
+  @override
+  String justNow(int seconds) => 'just now';  // New method
+
+  // Implement the other methods here...
+}
+```
+
+This section explains the breaking change, the impact it has on custom implementations, and provides an example of how to update existing code to comply with the new changes in version ^2.0.0.
 
 ## Demo
 
-[View Demo](https://nixrajput.github.io/get-time-ago)
+<h3>
+<a href="https://nixrajput.github.io/get_time_ago" target="_blank">
+  Click here to experience the demo in a Web App
+</a>
+</h3>
 
 ## Installation
 
-Add `get_time_ago` as a dependency in your pubspec.yaml file.
+Add `get_time_ago` as a dependency in your `pubspec.yaml` file.
 
-```dart
+```yaml
 dependencies:
   get_time_ago: ^latest_version
 ```
@@ -74,7 +133,7 @@ import 'package:get_time_ago/get_time_ago.dart';
 
 var _timestamp = '2021-05-10 05:21:37.712498'; // [DateTime] formatted as String.
 var _convertedTimestamp = DateTime.parse(_timestamp); // Converting into [DateTime] object
-var result = GetTimeAgo.parse(_convertedTimestamp); 
+var result = GetTimeAgo.parse(_convertedTimestamp);
 print(result);
 ```
 
@@ -100,33 +159,47 @@ Implementing and Adding Custom Messages
 
 ```dart
 class CustomMessages implements Messages {
+  /// Prefix added before the time message.
   @override
   String prefixAgo() => '';
 
+  /// Suffix added after the time message.
   @override
   String suffixAgo() => 'ago';
 
+  /// Message when the elapsed time is less than 15 seconds.
+  @override
+  String justNow(int seconds) => 'just now';
+
+  /// Message for when the elapsed time is less than a minute.
   @override
   String secsAgo(int seconds) => '$seconds seconds';
 
+  /// Message for when the elapsed time is about a minute.
   @override
   String minAgo(int minutes) => 'a minute';
 
+  /// Message for when the elapsed time is in minutes.
   @override
   String minsAgo(int minutes) => '$minutes minutes';
 
+  /// Message for when the elapsed time is about an hour.
   @override
   String hourAgo(int minutes) => 'an hour';
 
+  /// Message for when the elapsed time is in hours.
   @override
   String hoursAgo(int hours) => '$hours hours';
 
+  /// Message for when the elapsed time is about a day.
   @override
   String dayAgo(int hours) => 'a day';
 
+  /// Message for when the elapsed time is in days.
   @override
   String daysAgo(int days) => '$days days';
 
+  /// Word separator to be used when joining the parts of the message.
   @override
   String wordSeparator() => ' ';
 }
@@ -138,96 +211,80 @@ Overriding `en` Locale Messages with Custom Messages
 GetTimeAgo.setCustomLocaleMessages('en', CustomMessages());
 ```
 
-## Contributors
+## Supported Languages
 
-<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<!-- prettier-ignore-start -->
-<!-- markdownlint-disable -->
-
-<table>
-  <tbody>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://nixrajput.vercel.app"><img src="https://avatars.githubusercontent.com/u/10887215?s=100&v=4" width="100px;" alt="Nikhil Rajput"/><br /><sub><b>Nikhil Rajput</b></sub></a><br /><a href="#question-nixrajput" title="Answering Questions">💬</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/commits?author=nixrajput" title="Documentation">📖</a> <a href="#maintenance-nixrajput" title="Maintenance">🚧</a> <a href="#infra-nixrajput" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/pulls?q=is%3Apr+reviewed-by%3Anixrajput" title="Reviewed Pull Requests">👀</a> <a href="#talk-nixrajput" title="Talks">📢</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Mejans"><img src="https://avatars.githubusercontent.com/u/61360811?s=100&v=4" width="100px;" alt="Mejans"/><br /><sub><b>Mejans</b></sub></a><br /> <a href="https://github.com/nixrajput/flutter_carousel_widget/commits?author=Mejans" title="Documentation">📖</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/pulls?q=is%3Apr+reviewed-by%3AMejans" title="Reviewed Pull Requests">👀</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/msalman2890"><img src="https://avatars.githubusercontent.com/u/64697477?s=100&v=4" width="100px;" alt="Muhammad Salman Bediya"/><br /><sub><b>Muhammad Salman Bediya</b></sub></a><br /><a href="https://github.com/nixrajput/flutter_carousel_widget/commits?author=msalman2890" title="Documentation">📖</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/pulls?q=is%3Apr+reviewed-by%3Amsalman2890" title="Reviewed Pull Requests">👀</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/fluxion8"><img src="https://avatars.githubusercontent.com/u/67543117?s=100&v=4" width="100px;" alt="fluxion8"/><br /><sub><b>fluxion8</b></sub></a><br /><a href="https://github.com/nixrajput/flutter_carousel_widget/commits?author=fluxion8" title="Documentation">📖</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/pulls?q=is%3Apr+reviewed-by%3Afluxion8" title="Reviewed Pull Requests">👀</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/PascalOtto"><img src="https://avatars.githubusercontent.com/u/43848718?s=100&v=4" width="100px;" alt="Pascal Otto"/><br /><sub><b>Pascal Otto</b></sub></a><br /><a href="https://github.com/nixrajput/flutter_carousel_widget/commits?author=PascalOtto" title="Documentation">📖</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/pulls?q=is%3Apr+reviewed-by%3APascalOtto" title="Reviewed Pull Requests">👀</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/melodysdreamj"><img src="https://avatars.githubusercontent.com/u/21379657?s=100&v=4" width="100px;" alt="june lee"/><br /><sub><b>june lee</b></sub></a><br /><a href="https://github.com/nixrajput/flutter_carousel_widget/commits?author=melodysdreamj" title="Documentation">📖</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/pulls?q=is%3Apr+reviewed-by%3Amelodysdreamj" title="Reviewed Pull Requests">👀</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/ywake"><img src="https://avatars.githubusercontent.com/u/59673834?s=100&v=4" width="100px;" alt="ywake"/><br /><sub><b>ywake</b></sub></a><br /><a href="https://github.com/nixrajput/flutter_carousel_widget/commits?author=ywake" title="Documentation">📖</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/pulls?q=is%3Apr+reviewed-by%3Aywake" title="Reviewed Pull Requests">👀</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/kidozh"><img src="https://avatars.githubusercontent.com/u/11661760?s=100&v=4" width="100px;" alt="Jiduo Zhang"/><br /><sub><b>Jiduo Zhang</b></sub></a><br /> <a href="https://github.com/nixrajput/flutter_carousel_widget/commits?author=kidozh" title="Documentation">📖</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/pulls?q=is%3Apr+reviewed-by%3Akidozh" title="Reviewed Pull Requests">👀</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/silviuilas"><img src="https://avatars.githubusercontent.com/u/56910806?s=100&v=4" width="100px;" alt="silviuilas"/><br /><sub><b>silviuilas</b></sub></a><br /> <a href="https://github.com/nixrajput/flutter_carousel_widget/commits?author=silviuilas" title="Documentation">📖</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/pulls?q=is%3Apr+reviewed-by%3Asilviuilas" title="Reviewed Pull Requests">👀</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Rexios80"><img src="https://avatars.githubusercontent.com/u/7896519?s=100&v=4" width="100px;" alt="Rexios"/><br /><sub><b>Rexios</b></sub></a><br /><a href="https://github.com/nixrajput/flutter_carousel_widget/commits?author=Rexios80" title="Documentation">📖</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/pulls?q=is%3Apr+reviewed-by%3ARexios80" title="Reviewed Pull Requests">👀</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/minhdanh"><img src="https://avatars.githubusercontent.com/u/4865412?s=100&v=4" width="100px;" alt="Minh-Danh"/><br /><sub><b>Minh-Danh</b></sub></a><br /><a href="https://github.com/nixrajput/flutter_carousel_widget/commits?author=minhdanh" title="Documentation">📖</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/pulls?q=is%3Apr+reviewed-by%3Aminhdanh" title="Reviewed Pull Requests">👀</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/harloom"><img src="https://avatars.githubusercontent.com/u/28688707?s=100&v=4" width="100px;" alt="Ilham solehudin"/><br /><sub><b>Ilham solehudin</b></sub></a><br /><a href="https://github.com/nixrajput/flutter_carousel_widget/commits?author=harloom" title="Documentation">📖</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/pulls?q=is%3Apr+reviewed-by%3Aharloom" title="Reviewed Pull Requests">👀</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/WingCH"><img src="https://avatars.githubusercontent.com/u/19588517?s=100&v=4" width="100px;" alt="WingCH"/><br /><sub><b>WingCH</b></sub></a><br /><a href="https://github.com/nixrajput/flutter_carousel_widget/commits?author=WingCH" title="Documentation">📖</a> <a href="https://github.com/nixrajput/flutter_carousel_widget/pulls?q=is%3Apr+reviewed-by%3AWingCH" title="Reviewed Pull Requests">👀</a></td>
-    </tr>
-  </tbody>
-</table>
-
-<!-- markdownlint-restore -->
-<!-- prettier-ignore-end -->
-
-<!-- ALL-CONTRIBUTORS-LIST:END -->
+- Arabic
+- English
+- Spanish
+- Persian (Farsi)
+- French
+- Hindi
+- Portuguese (Brazil)
+- Portuguese (Brazil alternate)
+- Simplified Chinese
+- Traditional Chinese
+- Japanese
+- Occitan
+- Korean
+- German
+- Indonesian
+- Turkish
+- Urdu
+- Vietnamese
+- Romanian
+- Dutch
+- Nepali
+- Italian
+- Open to accept PR for adding more languages
 
 ## Contributing
 
-If you would like to contribute to this project, feel free to fork the repository, make your
-changes, and submit a pull request. Please follow the guidelines in
-the [CONTRIBUTING.md](CONTRIBUTING.md) file.
+If you would like to contribute to this project, feel free to fork the repository, make your changes, and submit a pull request. Please follow the guidelines in the [CONTRIBUTING.md](CONTRIBUTING.md) file.
 
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Sponsor Me
+## Contributors
 
-- By sponsoring my efforts, you're not merely contributing to the development of my projects; you're
-  investing in its growth and sustainability.
-- Your support empowers me to dedicate more time and resources to improving the project's features,
-  addressing issues, and ensuring its continued relevance in the rapidly evolving landscape of
-  technology.
-- Your sponsorship directly fuels innovation, fosters a vibrant community, and helps maintain the
-  project's high standards of quality. Together, we can shape the future of the projects and make a
-  lasting impact in the open-source community.
-- Thank you for considering sponsoring my work!
+<a href="https://github.com/nixrajput/get_time_ago/graphs/contributors" target="_blank">
+  <img src="https://contrib.rocks/image?repo=nixrajput/get_time_ago" />
+</a>
+
+Made with [contrib.rocks](https://contrib.rocks).
+
+## Support My Work
+
+Your support helps me dedicate more time to developing high-quality, impactful projects in the open-source community. Sponsor me, and together, let’s bring even more innovation to life!
 
 [![Sponsor](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/nixrajput)
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/nixrajput)
+
+[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/nixrajput)
 
 ## Connect With Me
 
 [![GitHub: nixrajput](https://img.shields.io/badge/nixrajput-EFF7F6?logo=GitHub&logoColor=333&link=https://www.github.com/nixrajput)][github]
-[![Linkedin: nixrajput](https://img.shields.io/badge/nixrajput-EFF7F6?logo=LinkedIn&logoColor=blue&link=https://www.linkedin.com/in/nixrajput)][linkedin]
-[![Instagram: nixrajput](https://img.shields.io/badge/nixrajput-EFF7F6?logo=Instagram&link=https://www.instagram.com/nixrajput)][instagram]
-[![Twitter: nixrajput07](https://img.shields.io/badge/nixrajput-EFF7F6?logo=X&logoColor=333&link=https://x.com/nixrajput)][twitter]
-[![Telegram: nixrajput](https://img.shields.io/badge/nixrajput-EFF7F6?logo=Telegram&link=https://telegram.me/nixrajput)][telegram]
-[![Gmail: nkr.nikhi.nkr@gmail.com](https://img.shields.io/badge/nkr.nikhil.nkr@gmail.com-EFF7F6?logo=Gmail&link=mailto:nkr.nikhil.nkr@gmail.com)][gmail]
+[![Linkedin: nixrajput](https://img.shields.io/badge/nixrajput-EFF7F6?logo=Linkedin&logoColor=333&link=https://www.linkedin.com/in/nixrajput)][linkedin]
+[![Instagram: nixrajput](https://img.shields.io/badge/nixrajput-EFF7F6?logo=Instagram&logoColor=333&link=https://www.instagram.com/nixrajput)][instagram]
+[![Twitter: nixrajput07](https://img.shields.io/badge/nixrajput07-EFF7F6?logo=X&logoColor=333&link=https://x.com/nixrajput07)][twitter]
+[![Telegram: nixrajput](https://img.shields.io/badge/nixrajput-EFF7F6?logo=Telegram&logoColor=333&link=https://telegram.me/nixrajput)][telegram]
+[![Gmail: nkr.nikhi.nkr@gmail.com](https://img.shields.io/badge/nkr.nikhil.nkr@gmail.com-EFF7F6?logo=Gmail&logoColor=333&link=mailto:nkr.nikhil.nkr@gmail.com)][gmail]
 
 ## Activities
 
 ![Alt](https://repobeats.axiom.co/api/embed/cbde7baa03c95d2e3261af1fa679d94570341b08.svg "Repobeats analytics image")
 
 [pub]: https://pub.dev/packages/get_time_ago
-
 [github]: https://github.com/nixrajput
-
 [telegram]: https://telegram.me/nixrajput
-
 [twitter]: https://twitter.com/nixrajput07
-
 [instagram]: https://instagram.com/nixrajput
-
 [linkedin]: https://linkedin.com/in/nixrajput
-
 [gmail]: mailto:nkr.nikhil.nkr@gmail.com
-
-[releases]: https://github.com/nixrajput/get-time-ago/releases
-
-[repo]: https://github.com/nixrajput/get-time-ago
-
-[issues]: https://github.com/nixrajput/get-time-ago/issues
-
-[license]: https://github.com/nixrajput/get-time-ago/blob/master/LICENSE
-
-[pulls]: https://github.com/nixrajput/get-time-ago/pulls
+[releases]: https://github.com/nixrajput/get_time_ago/releases
+[repo]: https://github.com/nixrajput/get_time_ago
+[issues]: https://github.com/nixrajput/get_time_ago/issues
+[license]: https://github.com/nixrajput/get_time_ago/blob/master/LICENSE
+[pulls]: https://github.com/nixrajput/get_time_ago/pulls
