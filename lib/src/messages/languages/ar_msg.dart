@@ -24,8 +24,6 @@ class ArabicMessages extends Messages {
   }
 
   /// Message for when the elapsed time is less than a minute.
-  @override
-  String secsAgo(int seconds) => '${convertToUrduNumbers(seconds)} ثوان';
 
   /// Message for when the elapsed time is about a minute.
   @override
